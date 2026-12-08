@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أداة ويب سريعة</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .box {
+      width: 100%;
+      max-width: 520px;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    input {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #334155;
+    }
+    button {
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 8px;
+      min-height: 24px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>أداة ويب تجريبية</h1>
+    <p>اكتب نصاً أو ملاحظة ثم اضغط تنفيذ:</p>
+    <input id="txt" type="text" placeholder="اكتب هنا..." />
+    <button onclick="runTool()">تنفيذ</button>
+    <div id="out" class="result">النتيجة ستظهر هنا.</div>
+  </div>
+
+  <script>
+    function runTool() {
+      const val = document.getElementById("txt").value.trim();
+      const out = document.getElementById("out");
+      if (!val) {
+        out.textContent = "يرجى إدخال نص أولاً.";
+        return;
+      }
+      out.textContent = "تمت المعالجة بنجاح: " + val;
+    }
+  </script>
+</body>
+</html>
