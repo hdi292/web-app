@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Studio — مساحة العمل</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">Nova Studio</a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="studio.html" class="active">مساحة العمل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <h1>مساحة العمل الأساسية</h1>
+      <p>اكتب نصاً أو فكرة أو سيناريو، ثم احفظه أو نفّذه وسيبقى محفوظاً في متصفحك.</p>
+
+      <label for="draftInput">النص أو الفكرة</label>
+      <textarea id="draftInput" rows="5" placeholder="اكتب هنا..."></textarea>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn btn-primary" type="button">حفظ ومعاينة</button>
+        <button id="clearBtn" class="btn btn-secondary" type="button">مسح المحفوظ</button>
+      </div>
+
+      <div id="outputBox" class="output-box">النتيجة والمعاينة ستظهر هنا.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="index.html" class="btn btn-secondary">العودة للرئيسية</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var input = document.getElementById("draftInput");
+      var saveBtn = document.getElementById("saveBtn");
+      var clearBtn = document.getElementById("clearBtn");
+      var output = document.getElementById("outputBox");
+
+      var savedText = NovaApp.loadData("nova_draft", "");
+      if (savedText) {
+        input.value = savedText;
+        output.textContent = savedText;
+      }
+
+      saveBtn.addEventListener("click", function () {
+        var text = input.value.trim();
+        if (!text) {
+          output.textContent = "اكتب نصاً أولاً قبل الحفظ.";
+          return;
+        }
+        NovaApp.saveData("nova_draft", text);
+        output.textContent = text;
+      });
+
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        NovaApp.removeData("nova_draft");
+        output.textContent = "تم مسح المحتوى المحفوظ.";
+      });
+    });
+  </script>
+</body>
+</html>
